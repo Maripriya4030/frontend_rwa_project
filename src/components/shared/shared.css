@@ -1,0 +1,201 @@
+/* =============================================================================
+   shared.css — Styles for all reusable components (Button, Input, Card, etc.)
+
+   WHY import this once in index.css (not in every component)?
+     CSS is global — importing the same file multiple times doesn't cause
+     duplicates in Vite, but a single top-level import keeps things obvious.
+     Component-specific CSS modules would be the next step when the project
+     grows larger.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   Button — .rwa-btn
+   --------------------------------------------------------------------------- */
+.rwa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: var(--sans);
+}
+
+/* Primary — filled with accent colour */
+.rwa-btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+.rwa-btn--primary:hover:not(.rwa-btn--disabled) {
+  opacity: 0.88;
+  box-shadow: var(--shadow);
+}
+
+/* Ghost — transparent with accent border */
+.rwa-btn--ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.rwa-btn--ghost:hover:not(.rwa-btn--disabled) {
+  background: var(--accent-bg);
+}
+
+/* Danger — for destructive actions */
+.rwa-btn--danger {
+  background: #dc2626;
+  color: #fff;
+}
+.rwa-btn--danger:hover:not(.rwa-btn--disabled) {
+  background: #b91c1c;
+}
+
+/* States */
+.rwa-btn--full   { width: 100%; }
+.rwa-btn--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Input — .rwa-input
+   --------------------------------------------------------------------------- */
+.rwa-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--text-h);
+  background: var(--bg);
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  outline: none;
+}
+.rwa-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.rwa-input--error {
+  border-color: #dc2626;
+}
+.rwa-input--error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* ---------------------------------------------------------------------------
+   FormField — .rwa-field
+   --------------------------------------------------------------------------- */
+.rwa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.rwa-field__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+.rwa-field__error {
+  font-size: 13px;
+  color: #dc2626;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Card — .rwa-card
+   --------------------------------------------------------------------------- */
+.rwa-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------------------------------------------------------------------------
+   Spinner — .rwa-spinner
+   Uses a CSS border trick: one side is transparent, creating a spinning arc.
+   --------------------------------------------------------------------------- */
+.rwa-spinner {
+  display: inline-block;
+  border: 2.5px solid currentColor;
+  border-top-color: transparent;   /* This transparent side creates the "gap" in the arc */
+  border-radius: 50%;
+  animation: rwa-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* WHY prefers-reduced-motion?
+   Some users configure their OS to reduce animations (motion sickness, epilepsy).
+   This replaces the spin with a simple opacity pulse instead. */
+@media (prefers-reduced-motion: reduce) {
+  .rwa-spinner {
+    animation: rwa-pulse 1s ease-in-out infinite;
+    border-top-color: currentColor;
+  }
+}
+
+@keyframes rwa-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes rwa-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ---------------------------------------------------------------------------
+   Alert — .rwa-alert
+   --------------------------------------------------------------------------- */
+.rwa-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+.rwa-alert--error {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #dc2626;
+}
+.rwa-alert--success {
+  background: rgba(22, 163, 74, 0.08);
+  border-color: rgba(22, 163, 74, 0.3);
+  color: #16a34a;
+}
+.rwa-alert--info {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.rwa-alert--warning {
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.3);
+  color: #ca8a04;
+}
+.rwa-alert__icon    { font-size: 16px; flex-shrink: 0; }
+.rwa-alert__message { flex: 1; }
+.rwa-alert__dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.7;
+  padding: 0;
+}
+.rwa-alert__dismiss:hover { opacity: 1; }

@@ -1,0 +1,250 @@
+/* ============================================================
+   facilities.css — Module 7: Facility Booking
+   ============================================================ */
+
+.facilities-page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: var(--sans, system-ui, sans-serif);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.fac-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.fac-header h1 { margin: 0; font-size: 1.6rem; color: #111; }
+.fac-header p  { margin: 4px 0 0; color: #6b7280; font-size: .9rem; }
+.fac-header__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+.fac-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 24px;
+}
+.fac-tab {
+  padding: 8px 20px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.fac-tab:hover  { color: #2563eb; }
+.fac-tab--active { color: #2563eb; border-bottom-color: #2563eb; }
+
+/* ── Facility Cards Grid ─────────────────────────────────────── */
+.fac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.fac-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  transition: box-shadow .2s;
+}
+.fac-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+
+.fac-card__icon {
+  width: 48px; height: 48px;
+  background: #eff6ff;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.fac-card__name { font-size: 1.05rem; font-weight: 700; color: #111; margin: 0; }
+.fac-card__desc { font-size: .85rem; color: #6b7280; margin: 0; line-height: 1.5; }
+
+.fac-card__meta {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.fac-meta-row {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .8rem; color: #374151;
+}
+.fac-meta-row span:first-child { font-size: 1rem; }
+
+.fac-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: .72rem;
+  font-weight: 600;
+}
+.fac-badge--free { background: #d1fae5; color: #065f46; }
+.fac-badge--paid { background: #dbeafe; color: #1e40af; }
+
+.fac-card__actions {
+  display: flex; gap: 8px; margin-top: auto;
+}
+
+/* ── Bookings Table ──────────────────────────────────────────── */
+.fac-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+.fac-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+.fac-table th {
+  background: #f9fafb;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1px solid #e5e7eb;
+}
+.fac-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+.fac-table tr:last-child td { border-bottom: none; }
+.fac-table tr:hover td { background: #f9fafb; }
+
+/* ── Status Badges ───────────────────────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.status-badge--confirmed { background: #d1fae5; color: #065f46; }
+.status-badge--pending   { background: #fef3c7; color: #92400e; }
+.status-badge--cancelled { background: #fee2e2; color: #991b1b; }
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.fac-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background .15s, opacity .15s;
+}
+.fac-btn:disabled { opacity: .5; cursor: not-allowed; }
+.fac-btn--primary   { background: #2563eb; color: #fff; }
+.fac-btn--primary:hover:not(:disabled) { background: #1d4ed8; }
+.fac-btn--outline   { background: #fff; color: #374151; border: 1px solid #d1d5db; }
+.fac-btn--outline:hover:not(:disabled) { background: #f9fafb; }
+.fac-btn--danger    { background: #fff; color: #dc2626; border: 1px solid #fca5a5; }
+.fac-btn--danger:hover:not(:disabled)  { background: #fee2e2; }
+.fac-btn--sm { padding: 4px 10px; font-size: .78rem; }
+
+/* ── Empty / Skeleton ────────────────────────────────────────── */
+.fac-empty {
+  text-align: center;
+  padding: 56px 24px;
+  color: #6b7280;
+}
+.fac-empty__icon { font-size: 3rem; margin-bottom: 12px; }
+.fac-empty__text { font-size: 1rem; font-weight: 500; }
+
+.fac-skel {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 10px;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Banner ──────────────────────────────────────────────────── */
+.fac-banner {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: .875rem;
+}
+.fac-banner--error { background: #fee2e2; color: #991b1b; }
+.fac-banner--success { background: #d1fae5; color: #065f46; }
+
+/* ── Modal ───────────────────────────────────────────────────── */
+.fac-modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 16px;
+}
+.fac-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%; max-width: 480px;
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+}
+.fac-modal__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.fac-modal__title { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.fac-modal__close {
+  background: none; border: none; font-size: 1.4rem;
+  cursor: pointer; color: #6b7280; line-height: 1;
+}
+.fac-modal__body   { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.fac-modal__footer {
+  padding: 14px 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+
+/* ── Form fields ─────────────────────────────────────────────── */
+.fac-field { display: flex; flex-direction: column; gap: 5px; }
+.fac-field label { font-size: .825rem; font-weight: 600; color: #374151; }
+.fac-field input,
+.fac-field select,
+.fac-field textarea {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .15s;
+}
+.fac-field input:focus,
+.fac-field select:focus,
+.fac-field textarea:focus { border-color: #2563eb; }
+.fac-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fac-spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: -2px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,196 @@
+/* =============================================================================
+   flat.css — Styles for flat registration and flat detail views
+   ============================================================================= */
+
+/* Wider card than login (more fields to show) */
+.flat-reg-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Two-column grid for paired fields (FlatNumber + FlatType, Area + Parking) */
+.flat-reg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  /* Stack to single column on small screens */
+  .flat-reg-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Loading spinner centred while blocks are being fetched */
+.flat-reg-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Summary card shown after successful registration (on Dashboard) */
+.flat-summary {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.flat-summary__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 12px;
+}
+
+.flat-summary__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  font-size: 14px;
+}
+
+.flat-summary__label {
+  color: var(--text);
+}
+
+.flat-summary__value {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+/* =============================================================================
+   UnitSetupPage — superadmin block & flat initialisation
+   ============================================================================= */
+.unit-setup {
+  padding: 24px;
+  max-width: 760px;
+}
+
+.unit-setup__header {
+  margin-bottom: 24px;
+}
+
+.unit-setup__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0 0 6px;
+}
+
+.unit-setup__sub {
+  font-size: 14px;
+  color: var(--text);
+  margin: 0;
+}
+
+/* Tabs row */
+.unit-setup__tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border, #e5e7eb);
+  margin-bottom: 24px;
+}
+
+.unit-tab {
+  padding: 8px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  transition: color 0.15s, border-color 0.15s;
+}
+.unit-tab:hover { color: var(--accent, #2563eb); }
+.unit-tab--active {
+  color: var(--accent, #2563eb);
+  border-bottom-color: var(--accent, #2563eb);
+  font-weight: 600;
+}
+
+/* Panel */
+.unit-setup__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Card */
+.unit-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.unit-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Count badge */
+.unit-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-bg, #eff6ff);
+  color: var(--accent, #2563eb);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* Inline form (block name + button side by side) */
+.unit-inline-form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* Empty state */
+.unit-empty {
+  font-size: 14px;
+  color: var(--text);
+  text-align: center;
+  padding: 20px 0;
+  margin: 0;
+}
+
+/* Block grid */
+.unit-block-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.unit-block-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-bg, #eff6ff);
+  border: 1px solid var(--accent-border, #bfdbfe);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.unit-block-card__icon { font-size: 20px; }
+
+.unit-block-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}

@@ -1,0 +1,202 @@
+/* =============================================================================
+   auth.css — Styles specific to Module 1: Authentication pages
+   (Login, future: Register, ForgotPassword, ResetPassword)
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   Full-page layout — centres the login card vertically and horizontally
+   --------------------------------------------------------------------------- */
+.auth-page {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Subtle diagonal gradient gives depth without being distracting */
+  background: linear-gradient(135deg, var(--accent-bg) 0%, var(--bg) 60%);
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------------
+   Login card — fixed width, centred content
+   --------------------------------------------------------------------------- */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Portal logo / branding at top of card */
+.login-card__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.login-card__logo-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  /* WHY box-shadow here? The accent circle "pops" against both light/dark bg */
+  box-shadow: 0 4px 14px var(--accent-bg);
+}
+
+.login-card__title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.login-card__subtitle {
+  font-size: 14px;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Form layout inside the card
+   --------------------------------------------------------------------------- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Row for "Remember me" checkbox + "Forgot password" link */
+.login-form__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.login-form__remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-form__forgot {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+}
+.login-form__forgot:hover {
+  text-decoration: underline;
+}
+
+/* Footer note below the submit button */
+.login-card__footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Password visibility toggle button overlaid on the input */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrapper .rwa-input {
+  padding-right: 44px; /* make room for the eye icon */
+}
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 16px;
+  padding: 4px;
+  line-height: 1;
+  display: flex;
+}
+.password-toggle:hover { color: var(--text-h); }
+
+/* ---------------------------------------------------------------------------
+   Role card list — replaces the plain <select> on the register page
+   --------------------------------------------------------------------------- */
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  padding: 6px;
+  background: var(--bg, #fff);
+}
+
+.role-list--error {
+  border-color: var(--error, #ef4444);
+}
+
+.role-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface, #f9fafb);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.role-card:hover {
+  background: var(--accent-bg, #eff6ff);
+  border-color: var(--accent, #2563eb);
+}
+
+.role-card--selected {
+  background: var(--accent-bg, #eff6ff);
+  border-color: var(--accent, #2563eb);
+}
+
+.role-card__icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.role-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.role-card__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h, #111827);
+}
+
+.role-card__desc {
+  font-size: 12px;
+  color: var(--text, #6b7280);
+}
+
+.role-card__check {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent, #2563eb);
+  flex-shrink: 0;
+}

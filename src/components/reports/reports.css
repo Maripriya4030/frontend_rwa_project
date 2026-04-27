@@ -1,0 +1,225 @@
+/* ============================================================
+   reports.css — Module 8: Reports & Analytics
+   ============================================================ */
+
+.reports-page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: var(--sans, system-ui, sans-serif);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.rpt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.rpt-header h1 { margin: 0; font-size: 1.6rem; color: #111; }
+.rpt-header p  { margin: 4px 0 0; color: #6b7280; font-size: .9rem; }
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+.rpt-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.rpt-tab {
+  padding: 8px 20px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.rpt-tab:hover    { color: #2563eb; }
+.rpt-tab--active  { color: #2563eb; border-bottom-color: #2563eb; }
+
+/* ── Stat cards ──────────────────────────────────────────────── */
+.rpt-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.rpt-stat {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+.rpt-stat__label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 6px;
+}
+.rpt-stat__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.2;
+}
+.rpt-stat__sub {
+  font-size: .78rem;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+.rpt-stat--green  { border-left: 4px solid #10b981; }
+.rpt-stat--blue   { border-left: 4px solid #2563eb; }
+.rpt-stat--amber  { border-left: 4px solid #f59e0b; }
+.rpt-stat--red    { border-left: 4px solid #ef4444; }
+.rpt-stat--purple { border-left: 4px solid #7c3aed; }
+
+/* ── Section card ────────────────────────────────────────────── */
+.rpt-section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+.rpt-section__title {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111;
+}
+
+/* ── Progress bar (collection rate) ─────────────────────────── */
+.rpt-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rpt-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.rpt-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: #10b981;
+  transition: width .5s;
+}
+.rpt-progress-fill--warn  { background: #f59e0b; }
+.rpt-progress-fill--danger { background: #ef4444; }
+.rpt-progress-label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: #374151;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* ── Month picker ────────────────────────────────────────────── */
+.rpt-month-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.rpt-month-row label { font-size: .85rem; font-weight: 600; color: #374151; }
+.rpt-month-row input[type="month"] {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: .9rem;
+  outline: none;
+}
+.rpt-month-row input[type="month"]:focus { border-color: #2563eb; }
+
+/* ── Table ───────────────────────────────────────────────────── */
+.rpt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+.rpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+.rpt-table th {
+  background: #f9fafb;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1px solid #e5e7eb;
+}
+.rpt-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+.rpt-table tr:last-child td { border-bottom: none; }
+.rpt-table tr:hover td { background: #f9fafb; }
+
+/* ── Badge ───────────────────────────────────────────────────── */
+.rpt-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: .72rem;
+  font-weight: 600;
+}
+.rpt-badge--red    { background: #fee2e2; color: #991b1b; }
+.rpt-badge--green  { background: #d1fae5; color: #065f46; }
+.rpt-badge--amber  { background: #fef3c7; color: #92400e; }
+
+/* ── P&L table colours ───────────────────────────────────────── */
+.rpt-pos { color: #065f46; font-weight: 600; }
+.rpt-neg { color: #991b1b; font-weight: 600; }
+
+/* ── Banner ──────────────────────────────────────────────────── */
+.rpt-banner {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: .875rem;
+}
+.rpt-banner--error   { background: #fee2e2; color: #991b1b; }
+.rpt-banner--warn    { background: #fef3c7; color: #92400e; }
+.rpt-banner--info    { background: #eff6ff; color: #1e40af; }
+
+/* ── Skeleton ────────────────────────────────────────────────── */
+.rpt-skel {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: rpt-shimmer 1.4s infinite;
+  border-radius: 10px;
+}
+@keyframes rpt-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.rpt-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: #6b7280;
+}
+.rpt-empty__icon { font-size: 2.5rem; margin-bottom: 10px; }
+.rpt-empty__text { font-size: .95rem; font-weight: 500; }
