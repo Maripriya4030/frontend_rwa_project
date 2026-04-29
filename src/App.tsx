@@ -28,6 +28,7 @@ import VisitorsPage from "./components/visitors/VisitorsPage";
 import NoticesPage from "./components/notices/NoticesPage";
 import FacilitiesPage from "./components/facilities/FacilitiesPage";
 import ReportsPage from "./components/reports/ReportsPage";
+import VendorsPage from "./components/vendors/VendorsPage";
 import { NavigationProvider } from "./context/NavigationContext";
 import type { AuthUser } from "./types/auth";
 import type { FlatDetails } from "./types/flat";
@@ -330,10 +331,14 @@ export default function App() {
           <ReportsPage currentUser={currentUser} />
         )}
 
+        {page === "vendors" && (
+          <VendorsPage currentUser={currentUser} />
+        )}
+
         {/* Placeholder for unbuilt modules */}
         {page !== "dashboard" && page !== "billing" && page !== "payments"
           && page !== "complaints" && page !== "visitors" && page !== "notices"
-          && page !== "facilities" && page !== "reports"
+          && page !== "facilities" && page !== "reports" && page !== "vendors"
           && page !== "register" && page !== "unit-setup" && (
           <ComingSoon page={page} flat={currentFlat} />
         )}
